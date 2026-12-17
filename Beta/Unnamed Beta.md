@@ -604,7 +604,7 @@ For example:
 
 This defines the label "test", and this label points to the instruction: `ADD R1 R2 R3`.
 
-Labels can also point to data that is stored inside of the instructions as defined values.
+Labels can also point to data as defined values.
 
 For example:
 
@@ -613,7 +613,7 @@ For example:
     DW 0x45
 ```
 
-This defines the label "test2", and this points to the defined value "0x45" which is located inside of the instructions.
+This defines the label "test2", and this points to the defined value "0x45" which is located at a unique and distinct location inside the RAM.
 
 > [!TIP]
 > *DW means "Define Word" and it is used to put one word of data into the instructions.*
@@ -2286,46 +2286,46 @@ This section covers the translations for each instruction.
 | **Operand 1 \<A\>** | **Operand 2 \<B\>** | **Operand 3 \<C\>** | **Condition** | **Translation** |
 | :-: | :-: | :-: | :-: | :-: |
 | Register | Register | Register | Any | None |
-| Register | Register | Immediate | A temporary register is required | `IMM <tempREG> <C>` `ADD <A> <B> <tempREG>` |
-| Register | Immediate | Register | A temporary register is required | `IMM <tempREG> <B>` `ADD <A> <tempREG> <C>` |
-| Register | Immediate | Immediate | Two temporary registers are required | `IMM <tempREG1> <B>` `IMM <tempREG2> <C>` `ADD <A> <tempREG1> <tempREG2>` |
+| Register | Register | Immediate | A temporary register is required | `IMM <tempREG> <C>`<br>`ADD <A> <B> <tempREG>` |
+| Register | Immediate | Register | A temporary register is required | `IMM <tempREG> <B>`<br>`ADD <A> <tempREG> <C>` |
+| Register | Immediate | Immediate | Two temporary registers are required | `IMM <tempREG1> <B>`<br>`IMM <tempREG2> <C>`<br>`ADD <A> <tempREG1> <tempREG2>` |
 
 ### `RSH`
 | **Operand 1 \<A\>** | **Operand 2 \<B\>** | **Condition** | **Translation** |
 | :-: | :-: | :-: | :-: |
 | Register | Register | Any | None |
-| Register | Immediate | A temporary register is required | `IMM <tempREG> <B>` `RSH <A> <tempREG>` |
+| Register | Immediate | A temporary register is required | `IMM <tempREG> <B>`<br>`RSH <A> <tempREG>` |
 
 ### `LOD`
 | **Operand 1 \<A\>** | **Operand 2 \<B\>** | **Condition** | **Translation** |
 | :-: | :-: | :-: | :-: |
 | Register | Register | Any | None |
-| Register | Immediate | A temporary register is required | `IMM <tempREG> <B>` `LOD <A> <tempREG>` |
+| Register | Immediate | A temporary register is required | `IMM <tempREG> <B>`<br>`LOD <A> <tempREG>` |
 
 ### `STR`
 | **Operand 1 \<A\>** | **Operand 2 \<B\>** | **Condition** | **Translation** |
 | :-: | :-: | :-: | :-: |
 | Register | Register | Any | None |
-| Register | Immediate | A temporary register is required | `IMM <tempREG> <B>` `STR <A> <tempREG>` |
-| Immediate | Register | A temporary register is required | `IMM <tempREG> <A>` `STR <tempREG> <B>` |
-| Immediate | Immediate | Two temporary registers are required | `IMM <tempREG1> <A>` `IMM <tempREG2> <B>` `STR <tempREG1> <tempREG2>` |
+| Register | Immediate | A temporary register is required | `IMM <tempREG> <B>`<br>`STR <A> <tempREG>` |
+| Immediate | Register | A temporary register is required | `IMM <tempREG> <A>`<br>`STR <tempREG> <B>` |
+| Immediate | Immediate | Two temporary registers are required | `IMM <tempREG1> <A>`<br>`IMM <tempREG2> <B>`<br>`STR <tempREG1> <tempREG2>` |
 
 ### `BGE`
 | **Operand 1 \<A\>** | **Operand 2 \<B\>** | **Operand 3 \<C\>** | **Condition** | **Translation** |
 | :-: | :-: | :-: | :-: | :-: |
 | Register | Register | Register | Any | None |
-| Register | Register | Immediate | A temporary register is required | `IMM <tempREG> <C>` `BGE <A> <B> <tempREG>` |
-| Register | Immediate | Register | A temporary register is required | `IMM <tempREG> <B>` `BGE <A> <tempREG> <C>` |
-| Immediate | Register | Register | A temporary register is required | `IMM <tempREG> <A>` `BGE <tempREG> <B> <C>` |
-| Immediate | Register | Immediate | Two temporary registers are required | `IMM <tempREG1> <A>` `IMM <tempREG2> <C>` `BGE <tempREG1> <B> <tempREG2>` |
-| Immediate | Immediate | Register | Two temporary registers are required | `IMM <tempREG1> <A>` `IMM <tempREG2> <B>` `BGE <tempREG1> <tempREG2> <C>` |
+| Register | Register | Immediate | A temporary register is required | `IMM <tempREG> <C>`<br>`BGE <A> <B> <tempREG>` |
+| Register | Immediate | Register | A temporary register is required | `IMM <tempREG> <B>`<br>`BGE <A> <tempREG> <C>` |
+| Immediate | Register | Register | A temporary register is required | `IMM <tempREG> <A>`<br>`BGE <tempREG> <B> <C>` |
+| Immediate | Register | Immediate | Two temporary registers are required | `IMM <tempREG1> <A>`<br>`IMM <tempREG2> <C>`<br>`BGE <tempREG1> <B> <tempREG2>` |
+| Immediate | Immediate | Register | Two temporary registers are required | `IMM <tempREG1> <A>`<br>`IMM <tempREG2> <B>`<br>`BGE <tempREG1> <tempREG2> <C>` |
 
 ### `NOR`
 | **Operand 1 \<A\>** | **Operand 2 \<B\>** | **Operand 3 \<C\>** | **Condition** | **Translation** |
 | :-: | :-: | :-: | :-: | :-: |
 | Register | Register | Register | Any | None |
-| Register | Register | Immediate | A temporary register is required | `IMM <tempREG> <C>` `NOR <A> <B> <tempREG>` |
-| Register | Immediate | Register | A temporary register is required | `IMM <tempREG> <B>` `NOR <A> <tempREG> <C>` |
+| Register | Register | Immediate | A temporary register is required | `IMM <tempREG> <C>`<br>`NOR <A> <B> <tempREG>` |
+| Register | Immediate | Register | A temporary register is required | `IMM <tempREG> <B>`<br>`NOR <A> <tempREG> <C>` |
 
 ### `SUB`
 > [!TIP]
@@ -2334,10 +2334,10 @@ This section covers the translations for each instruction.
 | **Condition** | **Translation** |
 | :-: | :-: |
 | \<B\> is the same as \<C\> | `MOV <A> R0` |
-| \<A\> is distinct from \<B\> | `NOT <A> <C>` `ADD <A> <A> <B>` `INC <A> <A>` |
-| \<A\> is distinct from \<C\> and \<C\> is a register | `NOT <C> <C>` `ADD <A> <B> <C>` `INC <A> <A>` `NOT <C> <C>` |
-| \<A\> is not R1 | `PSH R1` `NOT R1 <C>` `ADD <A> <B> R1` `INC <A> <A>` `POP R1` |
-| \<A\> is not R2 | `PSH R2` `NOT R2 <C>` `ADD <A> <B> R2` `INC <A> <A>` `POP R2` |
+| \<A\> is distinct from \<B\> | `NOT <A> <C>`<br>`ADD <A> <A> <B>`<br>`INC <A> <A>` |
+| \<A\> is distinct from \<C\> and \<C\> is a register | `NOT <C> <C>`<br>`ADD <A> <B> <C>`<br>`INC <A> <A>`<br>`NOT <C> <C>` |
+| \<A\> is not R1 | `PSH R1`<br>`NOT R1 <C>`<br>`ADD <A> <B> R1`<br>`INC <A> <A>`<br>`POP R1` |
+| \<A\> is not R2 | `PSH R2`<br>`NOT R2 <C>`<br>`ADD <A> <B> R2`<br>`INC <A> <A>`<br>`POP R2` |
 
 ### `JMP`
 | **Condition** | **Translation** |
@@ -2380,21 +2380,21 @@ This section covers the translations for each instruction.
 ### `NEG`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `NOT <A> <B>` `INC <A> <A>` |
+| Any | `NOT <A> <B>`<br>`INC <A> <A>` |
 
 ### `AND`
 | **Condition** | **Translation** |
 | :-: | :-: |
 | \<B\> is the same as \<C\> | `MOV <A> <C>` |
-| \<A\> is distinct from \<C\> and \<C\> is a register | `NOT <A> <B>` `NOT <C> <C>` `NOR <A> <A> <C>` `NOT <C> <C>` |
-| \<A\> is distinct from \<B\> and \<B\> is a register | `NOT <B> <B>` `NOT <A> <C>` `NOR <A> <A> <B>` `NOT <B> <B>` |
-| \<A\> is distinct from R1 or R2 | `PSH R1` `PSH R2` `NOT R1 <B>` `NOT R2 <C>` `NOR <A> R1 R2` `POP R2` `POP R1` |
-| \<A\> is distinct from R3 or R4 | `PSH R3` `PSH R4` `NOT R3 <B>` `NOT R4 <C>` `NOR <A> R3 R4` `POP R4` `POP R3` |
+| \<A\> is distinct from \<C\> and \<C\> is a register | `NOT <A> <B>`<br>`NOT <C> <C>`<br>`NOR <A> <A> <C>`<br>`NOT <C> <C>` |
+| \<A\> is distinct from \<B\> and \<B\> is a register | `NOT <B> <B>`<br>`NOT <A> <C>`<br>`NOR <A> <A> <B>`<br>`NOT <B> <B>` |
+| \<A\> is distinct from R1 or R2 | `PSH R1`<br>`PSH R2`<br>`NOT R1 <B>`<br>`NOT R2 <C>`<br>`NOR <A> R1 R2`<br>`POP R2`<br>`POP R1` |
+| \<A\> is distinct from R3 or R4 | `PSH R3`<br>`PSH R4`<br>`NOT R3 <B>`<br>`NOT R4 <C>`<br>`NOR <A> R3 R4`<br>`POP R4`<br>`POP R3` |
 
 ### `OR`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `NOR <A> <B> <C>` `NOT <A> <A>` |
+| Any | `NOR <A> <B> <C>`<br>`NOT <A> <A>` |
 
 ### `NOT`
 | **Condition** | **Translation** |
@@ -2405,54 +2405,54 @@ This section covers the translations for each instruction.
 | **Condition** | **Translation** |
 | :-: | :-: |
 | \<B\> is the same as \<C\> | `IMM <A> @MAX` |
-| \<A\> is distinct from R1 | `PSH R1` `AND R1 <B> <C>` `NOR <A> <B> <C>` `OR <A> <A> R1` `POP R1` |
-| \<A\> is distinct from R2 | `PSH R2` `AND R2 <B> <C>` `NOR <A> <B> <C>` `OR <A> <A> R2` `POP R2` |
+| \<A\> is distinct from R1 | `PSH R1`<br>`AND R1 <B> <C>`<br>`NOR <A> <B> <C>`<br>`OR <A> <A> R1`<br>`POP R1` |
+| \<A\> is distinct from R2 | `PSH R2`<br>`AND R2 <B> <C>`<br>`NOR <A> <B> <C>`<br>`OR <A> <A> R2`<br>`POP R2` |
 
 ### `XOR`
 | **Condition** | **Translation** |
 | :-: | :-: |
 | \<B\> is the same as \<C\> | `MOV <A> R0` |
-| \<A\> is distinct from R1 | `PSH R1` `AND R1 <B> <C>` `NOR <A> <B> <C>` `NOR <A> <A> R1` `POP R1` |
-| \<A\> is distinct from R2 | `PSH R2` `AND R2 <B> <C>` `NOR <A> <B> <C>` `NOR <A> <A> R2` `POP R2` |
+| \<A\> is distinct from R1 | `PSH R1`<br>`AND R1 <B> <C>`<br>`NOR <A> <B> <C>`<br>`NOR <A> <A> R1`<br>`POP R1` |
+| \<A\> is distinct from R2 | `PSH R2`<br>`AND R2 <B> <C>`<br>`NOR <A> <B> <C>`<br>`NOR <A> <A> R2`<br>`POP R2` |
 
 ### `NAND`
 | **Condition** | **Translation** |
 | :-: | :-: |
 | \<B\> is the same as \<C\> | `NOT <A> <B>` |
-| \<A\> is distinct from \<C\> and \<C\> is a register | `NOT <A> <B>` `NOT <C> <C>` `NOR <A> <A> <C>` `NOT <C> <C>` `NOT <A> <A>` |
-| \<A\> is distinct from \<B\> and \<B\> is a register | `NOT <B> <B>` `NOT <A> <C>` `NOR <A> <A> <B>` `NOT <B> <B>` `NOT <A> <A>` |
-| \<A\> is distinct from R1 | `PSH R1` `NOT R1 <B>` `NOT <A> <C>` `NOR <A> <A> R1` `POP R1` `NOT <A> <A>` |
-| \<A\> is distinct from R2 | `PSH R2` `NOT R2 <B>` `NOT <A> <C>` `NOR <A> <A> R2` `POP R2` `NOT <A> <A>` |
+| \<A\> is distinct from \<C\> and \<C\> is a register | `NOT <A> <B>`<br>`NOT <C> <C>`<br>`NOR <A> <A> <C>`<br>`NOT <C> <C>`<br>`NOT <A> <A>` |
+| \<A\> is distinct from \<B\> and \<B\> is a register | `NOT <B> <B>`<br>`NOT <A> <C>`<br>`NOR <A> <A> <B>`<br>`NOT <B> <B>`<br>`NOT <A> <A>` |
+| \<A\> is distinct from R1 | `PSH R1`<br>`NOT R1 <B>`<br>`NOT <A> <C>`<br>`NOR <A> <A> R1`<br>`POP R1`<br>`NOT <A> <A>` |
+| \<A\> is distinct from R2 | `PSH R2`<br>`NOT R2 <B>`<br>`NOT <A> <C>`<br>`NOR <A> <A> R2`<br>`POP R2`<br>`NOT <A> <A>` |
 
 ### `BRL`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `BGE ~+2 <B> <C>` `JMP <A>` |
+| Any | `BGE ~+2 <B> <C>`<br>`JMP <A>` |
 
 ### `BRG`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `BGE ~+2 <C> <B>` `JMP <A>` |
+| Any | `BGE ~+2 <C> <B>`<br>`JMP <A>` |
 
 ### `BRE`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `BGE ~+2 <B> <C>` `JMP ~+4` `BGE ~+2 <C> <B>` `JMP ~+2` `JMP <A>` |
+| Any | `BGE ~+2 <B> <C>`<br>`JMP ~+4`<br>`BGE ~+2 <C> <B>`<br>`JMP ~+2`<br>`JMP <A>` |
 
 ### `BNE`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `BGE ~+2 <B> <C>` `JMP <A>` `BGE ~+2 <C> <B>` `JMP <A>` |
+| Any | `BGE ~+2 <B> <C>`<br>`JMP <A>`<br>`BGE ~+2 <C> <B>`<br>`JMP <A>` |
 
 ### `BOD`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `PSH R1` `AND R1 <B> 1` `BGE ~+3 R1 1` `POP R1` `JMP ~+3` `POP R1` `JMP <A>` |
+| Any | `PSH R1`<br>`AND R1 <B> 1`<br>`BGE ~+3 R1 1`<br>`POP R1`<br>`JMP ~+3`<br>`POP R1`<br>`JMP <A>` |
 
 ### `BEV`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `PSH R1` `AND R1 <B> 1` `BGE ~+3 R1 1` `POP R1` `JMP <A>` `POP R1` |
+| Any | `PSH R1`<br>`AND R1 <B> 1`<br>`BGE ~+3 R1 1`<br>`POP R1`<br>`JMP <A>`<br>`POP R1` |
 
 ### `BLE`
 | **Condition** | **Translation** |
@@ -2462,7 +2462,7 @@ This section covers the translations for each instruction.
 ### `BRZ`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `BGE ~+2 <B> 1` `JMP <A>` |
+| Any | `BGE ~+2 <B> 1`<br>`JMP <A>` |
 
 ### `BNZ`
 | **Condition** | **Translation** |
@@ -2477,7 +2477,7 @@ This section covers the translations for each instruction.
 ### `BRP`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `BGE ~+2 <B> @MSB` `JMP <A>` |
+| Any | `BGE ~+2 <B> @MSB`<br>`JMP <A>` |
 
 ### `HLT`
 | **Condition** | **Translation** |
@@ -2487,195 +2487,195 @@ This section covers the translations for each instruction.
 ### `CPY`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| A temporary register is required | `LOD <tempREG> <B>` `STR <A> <tempREG>` |
-| \<A\> is distinct from R1 | `PSH R1` `LOD R1 <B>` `STR <A> R1` `POP R1` |
-| \<A\> is distinct from R2 | `PSH R2` `LOD R2 <B>` `STR <A> R2` `POP R2` |
+| A temporary register is required | `LOD <tempREG> <B>`<br>`STR <A> <tempREG>` |
+| \<A\> is distinct from R1 | `PSH R1`<br>`LOD R1 <B>`<br>`STR <A> R1`<br>`POP R1` |
+| \<A\> is distinct from R2 | `PSH R2`<br>`LOD R2 <B>`<br>`STR <A> R2`<br>`POP R2` |
 
 ### `BRC`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| A temporary register is required | `ADD <tempREG> <B> <C>` `BRL <A> <tempREG> <B>` `BRL <A> <tempREG> <C>` |
+| A temporary register is required | `ADD <tempREG> <B> <C>`<br>`BRL <A> <tempREG> <B>`<br>`BRL <A> <tempREG> <C>` |
 
 ### `BNC`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| A temporary register is required | `ADD <tempREG> <B> <C>` `BRL ~+3 <tempREG> <B>` `BRL ~+2 <tempREG> <C>` `JMP <A>` |
+| A temporary register is required | `ADD <tempREG> <B> <C>`<br>`BRL ~+3 <tempREG> <B>`<br>`BRL ~+2 <tempREG> <C>`<br>`JMP <A>` |
 
 ## **Complex Instruction Translations**
 ### `MLT`
 | **Condition** | **Extra Information** | **Translation** |
 | :-: | :-: | :-: |
-| \<A\> is distinct from R1 and \<A\> is distinct from R2 | Shift and Add | `PSH R1` `PSH R2` `MOV R1 <B>` `MOV R2 <C>` `MOV <A> R0` `BEV ~+2 R2` `ADD <A> <A> R1` `RSH R2 R2` `LSH R1 R1` `BNZ ~-4 R2` `POP R2` `POP R1` |
-| \<A\> is distinct from R3 and \<A\> is distinct from R4 | Shift and Add | `PSH R3` `PSH R4` `MOV R3 <B>` `MOV R4 <C>` `MOV <A> R0` `BEV ~+2 R4` `ADD <A> <A> R3` `RSH R4 R4` `LSH R3 R3` `BNZ ~-4 R4` `POP R4` `POP R3` |
-| \<A\> is distinct from R1 and \<A\> is distinct from R2 | Repeated Addition | `PSH R1` `PSH R2` `MOV R1 <C>` `MOV R2 <B>` `MOV <A> R0` `BRZ ~+4 R1` `DEC R1 R1` `ADD <A> <A> R2` `BNZ ~-2 R1` `POP R2` `POP R1` |
-| \<A\> is distinct from R3 and \<A\> is distinct from R4 | Repeated Addition | `PSH R3` `PSH R4` `MOV R3 <C>` `MOV R4 <B>` `MOV <A> R0` `BRZ ~+4 R3` `DEC R3 R3` `ADD <A> <A> R4` `BNZ ~-2 R3` `POP R4` `POP R3` |
+| \<A\> is distinct from R1 and \<A\> is distinct from R2 | Shift and Add | `PSH R1`<br>`PSH R2`<br>`MOV R1 <B>`<br>`MOV R2 <C>`<br>`MOV <A> R0`<br>`BEV ~+2 R2`<br>`ADD <A> <A> R1`<br>`RSH R2 R2`<br>`LSH R1 R1`<br>`BNZ ~-4 R2`<br>`POP R2`<br>`POP R1` |
+| \<A\> is distinct from R3 and \<A\> is distinct from R4 | Shift and Add | `PSH R3`<br>`PSH R4`<br>`MOV R3 <B>`<br>`MOV R4 <C>`<br>`MOV <A> R0`<br>`BEV ~+2 R4`<br>`ADD <A> <A> R3`<br>`RSH R4 R4`<br>`LSH R3 R3`<br>`BNZ ~-4 R4`<br>`POP R4`<br>`POP R3` |
+| \<A\> is distinct from R1 and \<A\> is distinct from R2 | Repeated Addition | `PSH R1`<br>`PSH R2`<br>`MOV R1 <C>`<br>`MOV R2 <B>`<br>`MOV <A> R0`<br>`BRZ ~+4 R1`<br>`DEC R1 R1`<br>`ADD <A> <A> R2`<br>`BNZ ~-2 R1`<br>`POP R2`<br>`POP R1` |
+| \<A\> is distinct from R3 and \<A\> is distinct from R4 | Repeated Addition | `PSH R3`<br>`PSH R4`<br>`MOV R3 <C>`<br>`MOV R4 <B>`<br>`MOV <A> R0`<br>`BRZ ~+4 R3`<br>`DEC R3 R3`<br>`ADD <A> <A> R4`<br>`BNZ ~-2 R3`<br>`POP R4`<br>`POP R3` |
 
 ### `DIV`
 | **Condition** | **Extra Information** | **Translation** |
 | :-: | :-: | :-: |
-| \<A\> is distinct from R1 and \<A\> is distinct from \<C\> | Repeated Subtraction | `BRL ~+9 <B> <C>` `PSH R1` `MOV R1 <B>` `MOV <A> R0` `INC <A> <A>` `SUB R1 R1 <C>` `BGE ~-2 R1 <C>` `POP R1` `JMP ~+2` `MOV <A> R0` |
-| \<A\> is distinct from R2 and \<A\> is distinct from \<C\> | Repeated Subtraction | `BRL ~+9 <B> <C>` `PSH R2` `MOV R2 <B>` `MOV <A> R0` `INC <A> <A>` `SUB R2 R2 <C>` `BGE ~-2 R2 <C>` `POP R2` `JMP ~+2` `MOV <A> R0` |
-| \<A\> is distinct from R1 and \<A\> is distinct from R2 | Repeated Subtraction | `BRL ~+13 <B> <C>` `PSH R1` `PSH R2` `MOV R1 <B>` `MOV R2 <C>` `MOV <A> R0` `INC <A> <A>` `SUB R1 R1 R2` `BGE ~-2 R1 R2` `POP R2` `POP R1` `JMP ~+2` `MOV <A> R0` |
-| \<A\> is distinct from R3 and \<A\> is distinct from R4 | Repeated Subtraction | `BRL ~+13 <B> <C>` `PSH R3` `PSH R4` `MOV R3 <B>` `MOV R4 <C>` `MOV <A> R0` `INC <A> <A>` `SUB R3 R3 R4` `BGE ~-2 R3 R4` `POP R4` `POP R3` `JMP ~+2` `MOV <A> R0` |
+| \<A\> is distinct from R1 and \<A\> is distinct from \<C\> | Repeated Subtraction | `BRL ~+9 <B> <C>`<br>`PSH R1`<br>`MOV R1 <B>`<br>`MOV <A> R0`<br>`INC <A> <A>`<br>`SUB R1 R1 <C>`<br>`BGE ~-2 R1 <C>`<br>`POP R1`<br>`JMP ~+2`<br>`MOV <A> R0` |
+| \<A\> is distinct from R2 and \<A\> is distinct from \<C\> | Repeated Subtraction | `BRL ~+9 <B> <C>`<br>`PSH R2`<br>`MOV R2 <B>`<br>`MOV <A> R0`<br>`INC <A> <A>`<br>`SUB R2 R2 <C>`<br>`BGE ~-2 R2 <C>`<br>`POP R2`<br>`JMP ~+2`<br>`MOV <A> R0` |
+| \<A\> is distinct from R1 and \<A\> is distinct from R2 | Repeated Subtraction | `BRL ~+13 <B> <C>`<br>`PSH R1`<br>`PSH R2`<br>`MOV R1 <B>`<br>`MOV R2 <C>`<br>`MOV <A> R0`<br>`INC <A> <A>`<br>`SUB R1 R1 R2`<br>`BGE ~-2 R1 R2`<br>`POP R2`<br>`POP R1`<br>`JMP ~+2`<br>`MOV <A> R0` |
+| \<A\> is distinct from R3 and \<A\> is distinct from R4 | Repeated Subtraction | `BRL ~+13 <B> <C>`<br>`PSH R3`<br>`PSH R4`<br>`MOV R3 <B>`<br>`MOV R4 <C>`<br>`MOV <A> R0`<br>`INC <A> <A>`<br>`SUB R3 R3 R4`<br>`BGE ~-2 R3 R4`<br>`POP R4`<br>`POP R3`<br>`JMP ~+2`<br>`MOV <A> R0` |
 
 ### `MOD`
 | **Condition** | **Extra Information** | **Translation** |
 | :-: | :-: | :-: |
-| \<A\> is distinct from \<C\> | Repeated Subtraction | `MOV <A> <B>` `BRL ~+3 <A> <C>` `SUB <A> <A> <C>` `JMP ~-2` |
-| \<A\> is distinct from R1 and \<B\> is distinct from R1 | Repeated Subtraction | `PSH R1` `MOV R1 <C>` `MOV <A> <B>` `BRL ~+3 <A> R1` `SUB <A> <A> R1` `JMP ~-2` `POP R1` |
-| \<A\> is distinct from R2 and \<B\> is distinct from R2 | Repeated Subtraction | `PSH R2` `MOV R2 <C>` `MOV <A> <B>` `BRL ~+3 <A> R2` `SUB <A> <A> R2` `JMP ~-2` `POP R2` |
-| \<A\> is distinct from R3 and \<B\> is distinct from R3 | Repeated Subtraction | `PSH R3` `MOV R3 <C>` `MOV <A> <B>` `BRL ~+3 <A> R3` `SUB <A> <A> R3` `JMP ~-2` `POP R3` |
+| \<A\> is distinct from \<C\> | Repeated Subtraction | `MOV <A> <B>`<br>`BRL ~+3 <A> <C>`<br>`SUB <A> <A> <C>`<br>`JMP ~-2` |
+| \<A\> is distinct from R1 and \<B\> is distinct from R1 | Repeated Subtraction | `PSH R1`<br>`MOV R1 <C>`<br>`MOV <A> <B>`<br>`BRL ~+3 <A> R1`<br>`SUB <A> <A> R1`<br>`JMP ~-2`<br>`POP R1` |
+| \<A\> is distinct from R2 and \<B\> is distinct from R2 | Repeated Subtraction | `PSH R2`<br>`MOV R2 <C>`<br>`MOV <A> <B>`<br>`BRL ~+3 <A> R2`<br>`SUB <A> <A> R2`<br>`JMP ~-2`<br>`POP R2` |
+| \<A\> is distinct from R3 and \<B\> is distinct from R3 | Repeated Subtraction | `PSH R3`<br>`MOV R3 <C>`<br>`MOV <A> <B>`<br>`BRL ~+3 <A> R3`<br>`SUB <A> <A> R3`<br>`JMP ~-2`<br>`POP R3` |
 
 ### `BSR`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| \<A\> is distinct from R1 and \<B\> is distinct from R1 | `PSH R1` `MOV R1 <C>` `MOV <A> <B>` `BRZ ~+4 R1` `RSH <A> <A>` `DEC R1 R1` `JMP ~-3` `POP R1` |
-| \<A\> is distinct from R2 and \<B\> is distinct from R2 | `PSH R2` `MOV R2 <C>` `MOV <A> <B>` `BRZ ~+4 R2` `RSH <A> <A>` `DEC R2 R2` `JMP ~-3` `POP R2` |
-| \<A\> is distinct from R3 and \<B\> is distinct from R3 | `PSH R3` `MOV R3 <C>` `MOV <A> <B>` `BRZ ~+4 R3` `RSH <A> <A>` `DEC R3 R3` `JMP ~-3` `POP R3` |
+| \<A\> is distinct from R1 and \<B\> is distinct from R1 | `PSH R1`<br>`MOV R1 <C>`<br>`MOV <A> <B>`<br>`BRZ ~+4 R1`<br>`RSH <A> <A>`<br>`DEC R1 R1`<br>`JMP ~-3`<br>`POP R1` |
+| \<A\> is distinct from R2 and \<B\> is distinct from R2 | `PSH R2`<br>`MOV R2 <C>`<br>`MOV <A> <B>`<br>`BRZ ~+4 R2`<br>`RSH <A> <A>`<br>`DEC R2 R2`<br>`JMP ~-3`<br>`POP R2` |
+| \<A\> is distinct from R3 and \<B\> is distinct from R3 | `PSH R3`<br>`MOV R3 <C>`<br>`MOV <A> <B>`<br>`BRZ ~+4 R3`<br>`RSH <A> <A>`<br>`DEC R3 R3`<br>`JMP ~-3`<br>`POP R3` |
 
 ### `BSL`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| \<A\> is distinct from R1 and \<B\> is distinct from R1 | `PSH R1` `MOV R1 <C>` `MOV <A> <B>` `BRZ ~+4 R1` `LSH <A> <A>` `DEC R1 R1` `JMP ~-3` `POP R1` |
-| \<A\> is distinct from R2 and \<B\> is distinct from R2 | `PSH R2` `MOV R2 <C>` `MOV <A> <B>` `BRZ ~+4 R2` `LSH <A> <A>` `DEC R2 R2` `JMP ~-3` `POP R2` |
-| \<A\> is distinct from R3 and \<B\> is distinct from R3 | `PSH R3` `MOV R3 <C>` `MOV <A> <B>` `BRZ ~+4 R3` `LSH <A> <A>` `DEC R3 R3` `JMP ~-3` `POP R3` |
+| \<A\> is distinct from R1 and \<B\> is distinct from R1 | `PSH R1`<br>`MOV R1 <C>`<br>`MOV <A> <B>`<br>`BRZ ~+4 R1`<br>`LSH <A> <A>`<br>`DEC R1 R1`<br>`JMP ~-3`<br>`POP R1` |
+| \<A\> is distinct from R2 and \<B\> is distinct from R2 | `PSH R2`<br>`MOV R2 <C>`<br>`MOV <A> <B>`<br>`BRZ ~+4 R2`<br>`LSH <A> <A>`<br>`DEC R2 R2`<br>`JMP ~-3`<br>`POP R2` |
+| \<A\> is distinct from R3 and \<B\> is distinct from R3 | `PSH R3`<br>`MOV R3 <C>`<br>`MOV <A> <B>`<br>`BRZ ~+4 R3`<br>`LSH <A> <A>`<br>`DEC R3 R3`<br>`JMP ~-3`<br>`POP R3` |
 
 ### `SRS`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `BRN ~+3 <B>` `RSH <A> <B>` `JMP ~+3` `RSH <A> <B>` `ADD <A> <A> @MSB` |
+| Any | `BRN ~+3 <B>`<br>`RSH <A> <B>`<br>`JMP ~+3`<br>`RSH <A> <B>`<br>`ADD <A> <A> @MSB` |
 
 ### `BSS`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| \<A\> is distinct from R1 and \<B\> is distinct from R1 | `PSH R1` `MOV R1 <C>` `MOV <A> <B>` `BRZ ~+4 R1` `SRS <A> <A>` `DEC R1 R1` `JMP ~-3` `POP R1` |
-| \<A\> is distinct from R2 and \<B\> is distinct from R2 | `PSH R2` `MOV R2 <C>` `MOV <A> <B>` `BRZ ~+4 R2` `SRS <A> <A>` `DEC R2 R2` `JMP ~-3` `POP R2` |
-| \<A\> is distinct from R3 and \<B\> is distinct from R3 | `PSH R3` `MOV R3 <C>` `MOV <A> <B>` `BRZ ~+4 R3` `SRS <A> <A>` `DEC R3 R3` `JMP ~-3` `POP R3` |
+| \<A\> is distinct from R1 and \<B\> is distinct from R1 | `PSH R1`<br>`MOV R1 <C>`<br>`MOV <A> <B>`<br>`BRZ ~+4 R1`<br>`SRS <A> <A>`<br>`DEC R1 R1`<br>`JMP ~-3`<br>`POP R1` |
+| \<A\> is distinct from R2 and \<B\> is distinct from R2 | `PSH R2`<br>`MOV R2 <C>`<br>`MOV <A> <B>`<br>`BRZ ~+4 R2`<br>`SRS <A> <A>`<br>`DEC R2 R2`<br>`JMP ~-3`<br>`POP R2` |
+| \<A\> is distinct from R3 and \<B\> is distinct from R3 | `PSH R3`<br>`MOV R3 <C>`<br>`MOV <A> <B>`<br>`BRZ ~+4 R3`<br>`SRS <A> <A>`<br>`DEC R3 R3`<br>`JMP ~-3`<br>`POP R3` |
 
 ### `SETE`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `BRE ~+3 <B> <C>` `MOV <A> R0` `JMP ~+2` `IMM <A> -1` |
+| Any | `BRE ~+3 <B> <C>`<br>`MOV <A> R0`<br>`JMP ~+2`<br>`IMM <A> -1` |
 
 ### `SETNE`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `BNE ~+3 <B> <C>` `MOV <A> R0` `JMP ~+2` `IMM <A> -1` |
+| Any | `BNE ~+3 <B> <C>`<br>`MOV <A> R0`<br>`JMP ~+2`<br>`IMM <A> -1` |
 
 ### `SETG`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `BRG ~+3 <B> <C>` `MOV <A> R0` `JMP ~+2` `IMM <A> -1` |
+| Any | `BRG ~+3 <B> <C>`<br>`MOV <A> R0`<br>`JMP ~+2`<br>`IMM <A> -1` |
 
 ### `SETL`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `BRL ~+3 <B> <C>` `MOV <A> R0` `JMP ~+2` `IMM <A> -1` |
+| Any | `BRL ~+3 <B> <C>`<br>`MOV <A> R0`<br>`JMP ~+2`<br>`IMM <A> -1` |
 
 ### `SETGE`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `BGE ~+3 <B> <C>` `MOV <A> R0` `JMP ~+2` `IMM <A> -1` |
+| Any | `BGE ~+3 <B> <C>`<br>`MOV <A> R0`<br>`JMP ~+2`<br>`IMM <A> -1` |
 
 ### `SETLE`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `BLE ~+3 <B> <C>` `MOV <A> R0` `JMP ~+2` `IMM <A> -1` |
+| Any | `BLE ~+3 <B> <C>`<br>`MOV <A> R0`<br>`JMP ~+2`<br>`IMM <A> -1` |
 
 ### `SETC`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| A temporary register is required | `MOV <tempREG> <B>` `BRG ~+2 <B> <C>` `MOV <tempREG> <C>` `ADD <A> <B> <C>` `SETL <A> <A> <tempREG>` |
-| \<A\> is distinct from R1 and \<B\> is distinct from R1 and \<C\> is distinct from R1 | `PSH R1` `MOV R1 <B>` `BRG ~+2 <B> <C>` `MOV R1 <C>` `ADD <A> <B> <C>` `SETL <A> <A> R1` `POP R1` |
-| \<A\> is distinct from R2 and \<B\> is distinct from R2 and \<C\> is distinct from R2 | `PSH R2` `MOV R2 <B>` `BRG ~+2 <B> <C>` `MOV R2 <C>` `ADD <A> <B> <C>` `SETL <A> <A> R2` `POP R2` |
-| \<A\> is distinct from R3 and \<B\> is distinct from R3 and \<C\> is distinct from R3 | `PSH R3` `MOV R3 <B>` `BRG ~+2 <B> <C>` `MOV R3 <C>` `ADD <A> <B> <C>` `SETL <A> <A> R3` `POP R3` |
-| \<A\> is distinct from R4 and \<B\> is distinct from R4 and \<C\> is distinct from R4 | `PSH R4` `MOV R4 <B>` `BRG ~+2 <B> <C>` `MOV R4 <C>` `ADD <A> <B> <C>` `SETL <A> <A> R4` `POP R4` |
+| A temporary register is required | `MOV <tempREG> <B>`<br>`BRG ~+2 <B> <C>`<br>`MOV <tempREG> <C>`<br>`ADD <A> <B> <C>`<br>`SETL <A> <A> <tempREG>` |
+| \<A\> is distinct from R1 and \<B\> is distinct from R1 and \<C\> is distinct from R1 | `PSH R1`<br>`MOV R1 <B>`<br>`BRG ~+2 <B> <C>`<br>`MOV R1 <C>`<br>`ADD <A> <B> <C>`<br>`SETL <A> <A> R1`<br>`POP R1` |
+| \<A\> is distinct from R2 and \<B\> is distinct from R2 and \<C\> is distinct from R2 | `PSH R2`<br>`MOV R2 <B>`<br>`BRG ~+2 <B> <C>`<br>`MOV R2 <C>`<br>`ADD <A> <B> <C>`<br>`SETL <A> <A> R2`<br>`POP R2` |
+| \<A\> is distinct from R3 and \<B\> is distinct from R3 and \<C\> is distinct from R3 | `PSH R3`<br>`MOV R3 <B>`<br>`BRG ~+2 <B> <C>`<br>`MOV R3 <C>`<br>`ADD <A> <B> <C>`<br>`SETL <A> <A> R3`<br>`POP R3` |
+| \<A\> is distinct from R4 and \<B\> is distinct from R4 and \<C\> is distinct from R4 | `PSH R4`<br>`MOV R4 <B>`<br>`BRG ~+2 <B> <C>`<br>`MOV R4 <C>`<br>`ADD <A> <B> <C>`<br>`SETL <A> <A> R4`<br>`POP R4` |
 
 ### `SETNC`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| A temporary register is required | `MOV <tempREG> <B>` `BRG ~+2 <B> <C>` `MOV <tempREG> <C>` `ADD <A> <B> <C>` `SETGE <A> <A> <tempREG>` |
-| \<A\> is distinct from R1 and \<B\> is distinct from R1 and \<C\> is distinct from R1 | `PSH R1` `MOV R1 <B>` `BRG ~+2 <B> <C>` `MOV R1 <C>` `ADD <A> <B> <C>` `SETGE <A> <A> R1` `POP R1` |
-| \<A\> is distinct from R2 and \<B\> is distinct from R2 and \<C\> is distinct from R2 | `PSH R2` `MOV R2 <B>` `BRG ~+2 <B> <C>` `MOV R2 <C>` `ADD <A> <B> <C>` `SETGE <A> <A> R2` `POP R2` |
-| \<A\> is distinct from R3 and \<B\> is distinct from R3 and \<C\> is distinct from R3 | `PSH R3` `MOV R3 <B>` `BRG ~+2 <B> <C>` `MOV R3 <C>` `ADD <A> <B> <C>` `SETGE <A> <A> R3` `POP R3` |
-| \<A\> is distinct from R4 and \<B\> is distinct from R4 and \<C\> is distinct from R4 | `PSH R4` `MOV R4 <B>` `BRG ~+2 <B> <C>` `MOV R4 <C>` `ADD <A> <B> <C>` `SETGE <A> <A> R4` `POP R4` |
+| A temporary register is required | `MOV <tempREG> <B>`<br>`BRG ~+2 <B> <C>`<br>`MOV <tempREG> <C>`<br>`ADD <A> <B> <C>`<br>`SETGE <A> <A> <tempREG>` |
+| \<A\> is distinct from R1 and \<B\> is distinct from R1 and \<C\> is distinct from R1 | `PSH R1`<br>`MOV R1 <B>`<br>`BRG ~+2 <B> <C>`<br>`MOV R1 <C>`<br>`ADD <A> <B> <C>`<br>`SETGE <A> <A> R1`<br>`POP R1` |
+| \<A\> is distinct from R2 and \<B\> is distinct from R2 and \<C\> is distinct from R2 | `PSH R2`<br>`MOV R2 <B>`<br>`BRG ~+2 <B> <C>`<br>`MOV R2 <C>`<br>`ADD <A> <B> <C>`<br>`SETGE <A> <A> R2`<br>`POP R2` |
+| \<A\> is distinct from R3 and \<B\> is distinct from R3 and \<C\> is distinct from R3 | `PSH R3`<br>`MOV R3 <B>`<br>`BRG ~+2 <B> <C>`<br>`MOV R3 <C>`<br>`ADD <A> <B> <C>`<br>`SETGE <A> <A> R3`<br>`POP R3` |
+| \<A\> is distinct from R4 and \<B\> is distinct from R4 and \<C\> is distinct from R4 | `PSH R4`<br>`MOV R4 <B>`<br>`BRG ~+2 <B> <C>`<br>`MOV R4 <C>`<br>`ADD <A> <B> <C>`<br>`SETGE <A> <A> R4`<br>`POP R4` |
 
 ### `LLOD`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `ADD <A> <B> <C>` `LOD <A> <A>` |
+| Any | `ADD <A> <B> <C>`<br>`LOD <A> <A>` |
 
 ### `LSTR`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| A temporary register is required | `ADD <tempREG> <A> <B>` `STR <tempREG> <C>` |
-| \<C\> is distinct from R1 | `PSH R1` `ADD R1 <A> <B>` `STR R1 <C>` `POP R1` |
-| \<C\> is distinct from R2 | `PSH R2` `ADD R2 <A> <B>` `STR R2 <C>` `POP R2` |
+| A temporary register is required | `ADD <tempREG> <A> <B>`<br>`STR <tempREG> <C>` |
+| \<C\> is distinct from R1 | `PSH R1`<br>`ADD R1 <A> <B>`<br>`STR R1 <C>`<br>`POP R1` |
+| \<C\> is distinct from R2 | `PSH R2`<br>`ADD R2 <A> <B>`<br>`STR R2 <C>`<br>`POP R2` |
 
 ### `SDIV`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Three temporary registers are required | `IMM <tempREG1> 0` `MOV <tempREG2> <B>` `BRP ~+3 <B>` `NEG <tempREG2> <B>` `IMM <tempREG1> @MSB` `MOV <tempREG3> <C>` `BRP ~+3 <C>` `NEG <tempREG3> <C>` `ADD <tempREG1> <tempREG1> @MSB` `DIV <A> <tempREG2> <tempREG3>` `BRP ~+2 <A>` `NEG <A> <A>` |
+| Three temporary registers are required | `IMM <tempREG1> 0`<br>`MOV <tempREG2> <B>`<br>`BRP ~+3 <B>`<br>`NEG <tempREG2> <B>`<br>`IMM <tempREG1> @MSB`<br>`MOV <tempREG3> <C>`<br>`BRP ~+3 <C>`<br>`NEG <tempREG3> <C>`<br>`ADD <tempREG1> <tempREG1> @MSB`<br>`DIV <A> <tempREG2> <tempREG3>`<br>`BRP ~+2 <A>`<br>`NEG <A> <A>` |
 
 ### `SBRL`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Two temporary registers are required | `MOV <tempREG1> <B>` `BRP ~+2 <B>` `ADD <tempREG1> <B> @MSB` `MOV <tempREG2> <C>` `BRP ~+2 <C>` `ADD <tempREG2> <C> @MSB` `BRL <A> <tempREG1> <tempREG2>` |
+| Two temporary registers are required | `MOV <tempREG1> <B>`<br>`BRP ~+2 <B>`<br>`ADD <tempREG1> <B> @MSB`<br>`MOV <tempREG2> <C>`<br>`BRP ~+2 <C>`<br>`ADD <tempREG2> <C> @MSB`<br>`BRL <A> <tempREG1> <tempREG2>` |
 
 ### `SBRG`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Two temporary registers are required | `MOV <tempREG1> <B>` `BRP ~+2 <B>` `ADD <tempREG1> <B> @MSB` `MOV <tempREG2> <C>` `BRP ~+2 <C>` `ADD <tempREG2> <C> @MSB` `BRG <A> <tempREG1> <tempREG2>` |
+| Two temporary registers are required | `MOV <tempREG1> <B>`<br>`BRP ~+2 <B>`<br>`ADD <tempREG1> <B> @MSB`<br>`MOV <tempREG2> <C>`<br>`BRP ~+2 <C>`<br>`ADD <tempREG2> <C> @MSB`<br>`BRG <A> <tempREG1> <tempREG2>` |
 
 ### `SBLE`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Two temporary registers are required | `MOV <tempREG1> <B>` `BRP ~+2 <B>` `ADD <tempREG1> <B> @MSB` `MOV <tempREG2> <C>` `BRP ~+2 <C>` `ADD <tempREG2> <C> @MSB` `BLE <A> <tempREG1> <tempREG2>` |
+| Two temporary registers are required | `MOV <tempREG1> <B>`<br>`BRP ~+2 <B>`<br>`ADD <tempREG1> <B> @MSB`<br>`MOV <tempREG2> <C>`<br>`BRP ~+2 <C>`<br>`ADD <tempREG2> <C> @MSB`<br>`BLE <A> <tempREG1> <tempREG2>` |
 
 ### `SBGE`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Two temporary registers are required | `MOV <tempREG1> <B>` `BRP ~+2 <B>` `ADD <tempREG1> <B> @MSB` `MOV <tempREG2> <C>` `BRP ~+2 <C>` `ADD <tempREG2> <C> @MSB` `BGE <A> <tempREG1> <tempREG2>` |
+| Two temporary registers are required | `MOV <tempREG1> <B>`<br>`BRP ~+2 <B>`<br>`ADD <tempREG1> <B> @MSB`<br>`MOV <tempREG2> <C>`<br>`BRP ~+2 <C>`<br>`ADD <tempREG2> <C> @MSB`<br>`BGE <A> <tempREG1> <tempREG2>` |
 
 ### `SSETL`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Two temporary registers are required | `MOV <tempREG1> <B>` `BRP ~+2 <B>` `ADD <tempREG1> <B> @MSB` `MOV <tempREG2> <C>` `BRP ~+2 <C>` `ADD <tempREG2> <C> @MSB` `SETL <A> <tempREG1> <tempREG2>` |
+| Two temporary registers are required | `MOV <tempREG1> <B>`<br>`BRP ~+2 <B>`<br>`ADD <tempREG1> <B> @MSB`<br>`MOV <tempREG2> <C>`<br>`BRP ~+2 <C>`<br>`ADD <tempREG2> <C> @MSB`<br>`SETL <A> <tempREG1> <tempREG2>` |
 
 ### `SSETG`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Two temporary registers are required | `MOV <tempREG1> <B>` `BRP ~+2 <B>` `ADD <tempREG1> <B> @MSB` `MOV <tempREG2> <C>` `BRP ~+2 <C>` `ADD <tempREG2> <C> @MSB` `SETG <A> <tempREG1> <tempREG2>` |
+| Two temporary registers are required | `MOV <tempREG1> <B>`<br>`BRP ~+2 <B>`<br>`ADD <tempREG1> <B> @MSB`<br>`MOV <tempREG2> <C>`<br>`BRP ~+2 <C>`<br>`ADD <tempREG2> <C> @MSB`<br>`SETG <A> <tempREG1> <tempREG2>` |
 
 ### `SSETLE`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Two temporary registers are required | `MOV <tempREG1> <B>` `BRP ~+2 <B>` `ADD <tempREG1> <B> @MSB` `MOV <tempREG2> <C>` `BRP ~+2 <C>` `ADD <tempREG2> <C> @MSB` `SETLE <A> <tempREG1> <tempREG2>` |
+| Two temporary registers are required | `MOV <tempREG1> <B>`<br>`BRP ~+2 <B>`<br>`ADD <tempREG1> <B> @MSB`<br>`MOV <tempREG2> <C>`<br>`BRP ~+2 <C>`<br>`ADD <tempREG2> <C> @MSB`<br>`SETLE <A> <tempREG1> <tempREG2>` |
 
 ### `SSETGE`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Two temporary registers are required | `MOV <tempREG1> <B>` `BRP ~+2 <B>` `ADD <tempREG1> <B> @MSB` `MOV <tempREG2> <C>` `BRP ~+2 <C>` `ADD <tempREG2> <C> @MSB` `SETGE <A> <tempREG1> <tempREG2>` |
+| Two temporary registers are required | `MOV <tempREG1> <B>`<br>`BRP ~+2 <B>`<br>`ADD <tempREG1> <B> @MSB`<br>`MOV <tempREG2> <C>`<br>`BRP ~+2 <C>`<br>`ADD <tempREG2> <C> @MSB`<br>`SETGE <A> <tempREG1> <tempREG2>` |
 
 ### `ABS`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Any | `MOV <A> <B>` `BRP ~+2 <A>` `NEG <A> <A>` |
+| Any | `MOV <A> <B>`<br>`BRP ~+2 <A>`<br>`NEG <A> <A>` |
 
 ### `MEMCPY`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Four temporary registers are required | `BRZ ~+10 <C>` `MOV <tempREG1> <A>` `MOV <tempREG2> <B>` `MOV <tempREG3> <C>` `LOD <tempREG4> <tempREG2>` `STR <tempREG1> <tempREG4>` `INC <tempREG1> <tempREG1>` `INC <tempREG2> <tempREG2>` `DEC <tempREG3> <tempREG3>` `BNZ ~-5 <tempREG3>` |
+| Four temporary registers are required | `BRZ ~+10 <C>`<br>`MOV <tempREG1> <A>`<br>`MOV <tempREG2> <B>`<br>`MOV <tempREG3> <C>`<br>`LOD <tempREG4> <tempREG2>`<br>`STR <tempREG1> <tempREG4>`<br>`INC <tempREG1> <tempREG1>`<br>`INC <tempREG2> <tempREG2>`<br>`DEC <tempREG3> <tempREG3>`<br>`BNZ ~-5 <tempREG3>` |
 
 ### `UMLT`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Four temporary registers are required | `MOV <tempREG1> <B>` `MOV <tempREG2> <C>` `MOV <A> R0` `MOV <tempREG3> R0` `MOV <tempREG4> R0` `BEV ~+5 <tempREG2>` `BNC ~+2 <tempREG3> <tempREG1>` `ADD <A> <A> 1` `ADD <tempREG3> <tempREG3> <tempREG1>` `ADD <A> <A> <tempREG4>` `RSH <tempREG2> <tempREG2>` `LSH <tempREG4> <tempREG4>` `BRP ~+2 <tempREG1>` `INC <tempREG4> <tempREG4>` `LSH <tempREG1> <tempREG1>` `BNZ ~-10 <tempREG2>` |
+| Four temporary registers are required | `MOV <tempREG1> <B>`<br>`MOV <tempREG2> <C>`<br>`MOV <A> R0`<br>`MOV <tempREG3> R0`<br>`MOV <tempREG4> R0`<br>`BEV ~+5 <tempREG2>`<br>`BNC ~+2 <tempREG3> <tempREG1>`<br>`ADD <A> <A> 1`<br>`ADD <tempREG3> <tempREG3> <tempREG1>`<br>`ADD <A> <A> <tempREG4>`<br>`RSH <tempREG2> <tempREG2>`<br>`LSH <tempREG4> <tempREG4>`<br>`BRP ~+2 <tempREG1>`<br>`INC <tempREG4> <tempREG4>`<br>`LSH <tempREG1> <tempREG1>`<br>`BNZ ~-10 <tempREG2>` |
 
 ### `SUMLT`
 | **Condition** | **Translation** |
 | :-: | :-: |
-| Five temporary registers are required | `MOV <tempREG5> R0` `MOV <tempREG2> R0` `MOV <tempREG4> R0` `MOV <tempREG1> <B>` `BRP ~+2 <B>` `NOT <tempREG2> <tempREG2>` `MOV <tempREG3> <C>` `BRP ~+2 <C>` `NOT <tempREG4> <tempREG4>` `MOV <A> R0` `BEV ~+5 <tempREG1>` `BNC ~+2 <tempREG5> <tempREG3>` `ADD <A> <A> 1` `ADD <tempREG5> <tempREG5> <tempREG3>` `ADD <A> <A> <tempREG4>` `RSH <tempREG1> <tempREG1>` `BEV ~+2 <tempREG2>` `ADD <tempREG1> <tempREG1> @MSB` `RSH <tempREG2> <tempREG2>` `LSH <tempREG4> <tempREG4>` `BRP ~+2 <tempREG3>` `INC <tempREG4> <tempREG4>` `LSH <tempREG3> <tempREG3>` `BNZ ~-13 <tempREG1>` `BNZ ~-14 <tempREG2>` |
+| Five temporary registers are required | `MOV <tempREG5> R0`<br>`MOV <tempREG2> R0`<br>`MOV <tempREG4> R0`<br>`MOV <tempREG1> <B>`<br>`BRP ~+2 <B>`<br>`NOT <tempREG2> <tempREG2>`<br>`MOV <tempREG3> <C>`<br>`BRP ~+2 <C>`<br>`NOT <tempREG4> <tempREG4>`<br>`MOV <A> R0`<br>`BEV ~+5 <tempREG1>`<br>`BNC ~+2 <tempREG5> <tempREG3>`<br>`ADD <A> <A> 1`<br>`ADD <tempREG5> <tempREG5> <tempREG3>`<br>`ADD <A> <A> <tempREG4>`<br>`RSH <tempREG1> <tempREG1>`<br>`BEV ~+2 <tempREG2>`<br>`ADD <tempREG1> <tempREG1> @MSB`<br>`RSH <tempREG2> <tempREG2>`<br>`LSH <tempREG4> <tempREG4>`<br>`BRP ~+2 <tempREG3>`<br>`INC <tempREG4> <tempREG4>`<br>`LSH <tempREG3> <tempREG3>`<br>`BNZ ~-13 <tempREG1>`<br>`BNZ ~-14 <tempREG2>` |
 
 # **PORTS**
 The official port table lists 56 named ports alongside 7 reserved slots.
@@ -3012,7 +3012,7 @@ MINCALLSTACK 0
 MINDATASTACK 0
 
 .setup
-    MOV R2 R0                      // R2 = list pointer
+    MOV R2 M0                      // R2 = list pointer
 .rng
     IN %RNG R1                     // R1 = random number
     STR R2 R1
